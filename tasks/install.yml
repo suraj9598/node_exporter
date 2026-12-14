@@ -8,18 +8,21 @@
       node_exporter_arch }}.tar.gz
     dest: /tmp/node_exporter.tar.gz
     mode: "0644"
+  when: not ansible_check_mode
 
 - name: Create extraction directory
   ansible.builtin.file:
     path: /tmp/node_exporter_extract
     state: directory
     mode: "0755"
+  when: not ansible_check_mode
 
 - name: Extract Node Exporter
   ansible.builtin.unarchive:
     src: /tmp/node_exporter.tar.gz
     dest: /tmp/node_exporter_extract
     remote_src: true
+  when: not ansible_check_mode
 
 - name: Move binary to /usr/local/bin
   ansible.builtin.copy:
@@ -30,3 +33,4 @@
     group: root
     remote_src: true
   notify: Restart Node Exporter
+  when: not ansible_check_mode
